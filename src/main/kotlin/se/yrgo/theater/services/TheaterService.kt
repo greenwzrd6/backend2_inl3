@@ -1,50 +1,53 @@
 package se.yrgo.theater.services
 
 import org.springframework.stereotype.Service
+import se.yrgo.theater.data.SeatRepository
 import se.yrgo.theater.domain.Seat
+import java.math.BigDecimal
 
 @Service
-class TheaterService {
+class TheaterService(private val seatRepository: SeatRepository) {
     private val hiddenSeats = mutableListOf<Seat>()
 
     val seats: List<Seat>
         get() = hiddenSeats.toList()
 
     init {
-        for (row in 'A'..'O') {
-            for (num in 1..36) {
+        for (seatRow in 'A'..'O') {
+            for (seatNum in 1..36) {
                 hiddenSeats.add(
                     Seat(
-                        row,
-                        num,
-                        getPrice(row, num),
-                        getDescription(row, num)
+                        seatRow,
+                        seatNum,
+                        getPrice(seatRow, seatNum),
+                        getDescription(seatRow, seatNum)
                     )
                 )
             }
         }
     }
 
-    private fun getPrice(row: Char, num: Int): Double {
+    fun find(seatRow: Char, seatNum: Int): Seat {
+        return seatRepository.findBySeatRowAndSeatNum(seatRow, seatNum)
+    }
+
+    private fun getPrice(seatRow: Char, seatNum: Int): BigDecimal {
         return when {
-            row >= 'N' -> 14.50
-            num !in 4..<34 -> 16.50
-            row == 'A' -> 21.0
-            else -> 18.0
+            seatRow >= 'N' -> BigDecimal.valueOf(14.50)
+            seatNum !in 4..<34 -> BigDecimal.valueOf(16.50)
+            seatRow == 'A' -> BigDecimal.valueOf(21.00)
+            else -> BigDecimal.valueOf(18.00)
         }
     }
 
-    private fun getDescription(row: Char, num: Int): String {
+    private fun getDescription(seatRow: Char, seatNum: Int): String {
         return when {
-            row == 'O' -> "Back Row"
-            row == 'N' -> "Cheaper Seat"
-            num !in 4..<34 -> "Restricted View"
-            row <= 'B' -> "Best View"
+            seatRow == 'O' -> "Back Row"
+            seatRow == 'N' -> "Cheaper Seat"
+            seatNum !in 4..<34 -> "Restricted View"
+            seatRow <= 'B' -> "Best View"
             else -> "Standard Seat"
         }
     }
 
-    fun find(row: Char, num: Int): Seat? {
-        return hiddenSeats.firstOrNull { it.row == row && it.num == num }
-    }
 }
