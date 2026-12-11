@@ -1,5 +1,6 @@
 package se.yrgo.theater.control
 
+import org.springframework.dao.EmptyResultDataAccessException
 import org.springframework.stereotype.Controller
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
@@ -32,11 +33,12 @@ class MainController(
         @ModelAttribute("bean") bean: CheckAvailabilityBackingBean,
         model: Model
     ): String {
-        val seat = theaterService.find(bean.selectedSeatRow, bean.selectedSeatNum)
-
-        bean.result = when {
-            bookingService.isSeatFree(seat) -> "Seat $seat is available"
-            else -> "Seat $seat is booked"
+        bean.result = try {
+            val seat = theaterService.find(bean.selectedSeatRow, bean.selectedSeatNum)
+            if (bookingService.isSeatFree(seat)) "Seat $seat is available"
+            else "Seat $seat is booked"
+        } catch (e: EmptyResultDataAccessException) {
+            "Seat ${bean.selectedSeatRow}-${bean.selectedSeatNum} not found. Run /bootstrap first."
         }
 
         model.addAttribute("bean", bean)
