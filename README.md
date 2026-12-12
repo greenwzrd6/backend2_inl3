@@ -35,6 +35,10 @@ chmod +x remove_database.sh
 remove_database.bat
 ```
 
+## How to use the application
+
+When you have started the application you can go to the url for initialization of the data (see urls below).
+Then you can use the drop downs and buttons on the home page to see if a seat is available or not.
 
 ## URLs
 
