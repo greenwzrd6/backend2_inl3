@@ -23,7 +23,6 @@ class MainController(
 
     @GetMapping("/")
     fun homePage(model: Model): String {
-        @ModelAttribute("bean")
         model.addAttribute("bean", CheckAvailabilityBackingBean())
         return "seatBooking"
     }
