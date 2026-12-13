@@ -20,7 +20,7 @@ chmod +x run.sh
 run.bat
 ```
 
-## Remove the created filedatabase
+## Remove the created file database
 
 ### Unix (Linux / macOS)
 
