@@ -46,3 +46,12 @@ Then you can use the drop downs and buttons on the home page to see if a seat is
 |---|---|---|
 | Home page | `GET` | `http://localhost:8080/` |
 | Initialize data | `GET` | `http://localhost:8080/bootstrap` |
+
+## Database
+
+To test the database you can use H2-Console
+You go to the start page with the url below and login with the following information
+<img width="577" height="412" alt="bild" src="https://github.com/user-attachments/assets/7f7de85a-9422-45a1-a289-cb7549b01b42" />
+
+
+| H2-Console | `http://localhost:8080/h2-console/` |
